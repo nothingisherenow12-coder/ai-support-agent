@@ -1,5 +1,8 @@
 # AI Support & Operations Agent
 
+[![CI](https://github.com/nothingisherenow12-coder/ai-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/nothingisherenow12-coder/ai-support-agent/actions/workflows/ci.yml)
+[Live demo](https://ai-support-agent-seven.vercel.app/) · [Demo walkthrough](docs/demo.md) · [Architecture](docs/architecture.md) · [Implementation summary](docs/implementation-summary.md)
+
 An internal support workspace that combines a knowledge assistant, customer and ticket tools, bulk data import, and a reviewable action workflow. Support staff can ask questions about uploaded PDF documents, look up customer and ticket records, and prepare supported changes for human review.
 
 The application is built around a simple rule: **AI can prepare an action, but a person must approve it before it is executed.** The model does not receive direct database access; requests are routed through application code and validated tools.
@@ -31,6 +34,31 @@ flowchart LR
     REVIEW -->|Approved| EXECUTOR[Validated action executor]
     EXECUTOR --> DB
 ```
+### Screenshots
+
+### Login page
+
+![alt text](aisupportagent1.png)
+
+### Main page 
+![alt text](aisupportagentmainpage.png)
+
+### AI-Assistant page
+
+![alt text](aisupportagentassistantpage.png)
+
+### Knowlegde pdf upload page 
+
+![alt text](knowledgepdfpage.png)
+
+### Customer add or import page
+![alt text](addorimportcustomer.png)
+
+### Tickets creation and Management page 
+![alt text](ticketcreationandmanagement.png)
+
+### Approval page 
+![alt text](approvalpage.png)
 
 ### Knowledge workflow
 
@@ -209,6 +237,15 @@ Frontend type-check and production build:
 cd frontend
 npm run build
 ```
+
+The database-independent backend checks can run without PostgreSQL:
+
+```powershell
+cd backend
+python -m pytest -q tests/test_security.py tests/test_ai_client.py tests/test_chunker.py tests/test_intent_classifier.py tests/test_parser.py
+```
+
+The full backend suite requires PostgreSQL with the migrations applied. Database-backed verification was not available in every development environment; see [`docs/implementation-summary.md`](docs/implementation-summary.md) for the latest verified checks and [`docs/demo.md`](docs/demo.md) for the hosted walkthrough.
 
 Backend tests require the configured PostgreSQL database and migrated schema:
 
